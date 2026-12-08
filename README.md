@@ -15,6 +15,18 @@
 
 ---
 
+## 软件界面预览
+
+| ① 三态刷机与云端拉取 | ② 光猫线路与主频迁移 |
+|---|---|
+| ![三态刷机](docs/screenshots/01-flash.png) | ![线路配置](docs/screenshots/02-line-config.png) |
+
+| ③ 全分区流式备份 | ④ 健康诊断与一键进 U-Boot |
+|---|---|
+| ![流式备份](docs/screenshots/03-backup.png) | ![健康诊断](docs/screenshots/04-diagnostics.png) |
+
+---
+
 ## 二、核心功能介绍
 
 1. **三态识别与安全刷写**：
