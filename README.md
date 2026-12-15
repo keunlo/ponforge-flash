@@ -1,27 +1,16 @@
 # PonForge Flash · Windows 一键三态刷机与运维台
 
-> 本仓库 **仅发布 Windows 运行成品与使用说明（`PonForge-Flash-V1.3.exe` / `PonForge-Flash-V1.3-guide.html` / `SHA256SUMS`），不含源码**。  
+> 本仓库 **仅发布 Windows 运行成品与使用说明（`PonForge-Flash-V1.4.exe` / `PonForge-Flash-V1.4-guide.html` / `SHA256SUMS`），不含源码**。  
 > 适用平台：**Airoha AN7581 系列 XG-PON 光猫 / 网关**（`Nokia XG-040G-MD` 实机验证；支持同平台多款设备）。
 
 ---
 
-> **PonForge Flash 当前版本：V1.3**（2026-12-15）
+> **PonForge Flash 当前版本：V1.4**（2026-12-16）
 >
-> 本仓库此前**一直没有正式发布**（v1.0 长期停留 draft），本版为**首次公开**：
-> `PonForge-Flash-V1.3.exe` + `.sig` + `PonForge-Flash-V1.3-guide.html`（中文说明）+ `SHA256SUMS`。
+> 与 OS / Boot V1.4 同版本线重编（功能与 V1.3 相同，版本常量与 UserAgent 对齐 1.4）：
+> `PonForge-Flash-V1.4.exe` + `.sig` + `PonForge-Flash-V1.4-guide.html`（中文说明）+ `SHA256SUMS`。
 > 工具能力：三态安全刷写（运行态 SSH / Web U-Boot / 原厂固件）、云端拉取固件（GitHub/Gitee）、
 > 工具自更新、线路迁移（PON SN / PPPoE / VLAN / MTU / CPU 频点）、全分区备份、一键体检与进 Web U-Boot。
-
-## 三件套版本矩阵（当前）
-
-| 组件 | 版本 | 说明 |
-|---|---|---|
-| PonForge OS | **V1.3** | 系统镜像（`.itb`） |
-| PonForge Boot | **V1.3** | Web U-Boot（`.fip`，11 机型） |
-| PonForge Flash | **V1.3** | 本仓库：`PonForge-Flash-V1.3.exe` |
-
-本工具与 OS 版本线同步发布；OS/Boot 可独立升级，但 Flash 建议用最新版（旧版可能不适配新资产命名）。
-
 ---
 
 ## 一、官方三件套仓库（国际 GitHub + 国内 Gitee 直连）
@@ -78,5 +67,5 @@
 ## 四、使用提示与反馈
 
 - 运行环境：Windows 10 / 11（内置 `.NET Framework 4.x` 与系统 `OpenSSH`，单文件免安装）。
-- 详细操作图文请参阅同目录下 `PonForge-Flash-V1.3-guide.html`。
+- 详细操作图文请参阅同目录下 `PonForge-Flash-V1.4-guide.html`。
 - 交流反馈：QQ 群 `711079978`。
