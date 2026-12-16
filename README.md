@@ -1,13 +1,13 @@
 # PonForge Flash · Windows 一键三态刷机与运维台
 
-> 本仓库 **仅发布 Windows 运行成品与使用说明（`PonForge-Flash-V1.7.exe` / `PonForge-Flash-V1.7-guide.html` / `SHA256SUMS`），不含源码**。  
+> 本仓库 **仅发布 Windows 运行成品与使用说明（`PonForge-Flash-V1.8.exe` / `PonForge-Flash-V1.8-guide.html` / `SHA256SUMS`），不含源码**。  
 > 适用平台：**Airoha AN7581 系列 XG-PON 光猫 / 网关**（`Nokia XG-040G-MD` 实机验证；支持同平台多款设备）。
 
 ---
 
-> **PonForge Flash 当前版本：V1.7**（2026-12-16）
+> **PonForge Flash 当前版本：V1.8**（2026-12-16）
 >
-> 与 OS / Boot V1.7 同版本线重编（界面与功能同 V1.6/V1.5：高 DPI 自适应、`PfTheme` 浅/深令牌、响应式主窗体、使用说明重设计）。
+> 与 OS / Boot V1.8 同版本线重编（界面与功能同 V1.7/V1.6/V1.5：高 DPI 自适应、`PfTheme` 浅/深令牌、响应式主窗体、使用说明重设计）。
 > 功能：三态安全刷写、云端拉取固件、工具自更新、线路迁移、全分区备份、一键体检与进 Web U-Boot。
 ---
 
@@ -65,5 +65,5 @@
 ## 四、使用提示与反馈
 
 - 运行环境：Windows 10 / 11（内置 `.NET Framework 4.x` 与系统 `OpenSSH`，单文件免安装）。
-- 详细操作图文请参阅同目录下 `PonForge-Flash-V1.7-guide.html`。
+- 详细操作图文请参阅同目录下 `PonForge-Flash-V1.8-guide.html`。
 - 交流反馈：QQ 群 `711079978`。
