@@ -3,58 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>PonForge 刷机与配置工具使用说明</title>
+<script>
+  try {
+    var pfSavedTheme = localStorage.getItem('pf_guide_theme');
+    if (pfSavedTheme === 'light' || pfSavedTheme === 'dark')
+      document.documentElement.setAttribute('data-theme', pfSavedTheme);
+  } catch (e) { }
+</script>
 <style>
   :root{
-    --ink:#0f172a; --sub:#475569; --line:rgba(15,23,42,.10); --bg:#f4f6fb;
-    --pf:#2563eb; --ok:#16a34a; --warn:#d97706; --panel:#ffffff;
+    --pf-bg:#f4f6fb;
+    --pf-surface:#ffffff;
+    --pf-surface-2:#f8fafc;
+    --pf-border:#e2e8f0;
+    --pf-text:#0f172a;
+    --pf-text-2:#475569;
+    --pf-text-3:#64748b;
+    --pf-accent:#2563eb;
+    --pf-accent-hover:#1d4ed8;
+    --pf-ok:#16a34a;
+    --pf-warn:#d97706;
+    --pf-bad:#dc2626;
+    --pf-navy:#0f172a;
+    --pf-log-bg:#0b1220;
+    --pf-log-text:#cbd5e1;
+    --pf-header-from:#0f172a;
+    --pf-header-to:#1e293b;
+    --pf-header-text:#f8fafc;
+    --pf-header-sub:#cbd5e1;
+    --pf-code-bg:#f1f5f9;
+    --pf-code-text:#1e293b;
+    --pf-note-bg:#fffbeb;
+    --pf-tip-bg:#f0fdf4;
+    --pf-ok-soft:rgba(22,163,74,.10);
+    --pf-ok-border:rgba(22,163,74,.26);
+    --pf-gray-btn:#475569;
+    --pf-ok-btn:#16a34a;
+    --pf-warn-btn:#d97706;
+    --pf-toggle-bg:rgba(255,255,255,.08);
+    --pf-toggle-border:rgba(255,255,255,.18);
+    --pf-toggle-hover:rgba(255,255,255,.14);
+    --pf-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.04);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --pf-bg:#0f172a;
+      --pf-surface:#1e293b;
+      --pf-surface-2:#172033;
+      --pf-border:rgba(148,163,184,.22);
+      --pf-text:#f8fafc;
+      --pf-text-2:#cbd5e1;
+      --pf-text-3:#94a3b8;
+      --pf-accent:#3b82f6;
+      --pf-accent-hover:#60a5fa;
+      --pf-ok:#22c55e;
+      --pf-warn:#f59e0b;
+      --pf-bad:#f87171;
+      --pf-navy:#0f172a;
+      --pf-log-bg:#0b1220;
+      --pf-log-text:#cbd5e1;
+      --pf-header-from:#0f172a;
+      --pf-header-to:#1e293b;
+      --pf-header-text:#f8fafc;
+      --pf-header-sub:#cbd5e1;
+      --pf-code-bg:#0f172a;
+      --pf-code-text:#e2e8f0;
+      --pf-note-bg:rgba(217,119,6,.10);
+      --pf-tip-bg:rgba(22,163,74,.10);
+      --pf-ok-soft:rgba(34,197,94,.16);
+      --pf-ok-border:rgba(34,197,94,.30);
+      --pf-gray-btn:#475569;
+      --pf-ok-btn:#15803d;
+      --pf-warn-btn:#d97706;
+      --pf-toggle-bg:rgba(255,255,255,.08);
+      --pf-toggle-border:rgba(255,255,255,.18);
+      --pf-toggle-hover:rgba(255,255,255,.14);
+      --pf-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 28px rgba(0,0,0,.22);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="light"]{color-scheme:light}
+  :root[data-theme="dark"]{
+    --pf-bg:#0f172a;
+    --pf-surface:#1e293b;
+    --pf-surface-2:#172033;
+    --pf-border:rgba(148,163,184,.22);
+    --pf-text:#f8fafc;
+    --pf-text-2:#cbd5e1;
+    --pf-text-3:#94a3b8;
+    --pf-accent:#3b82f6;
+    --pf-accent-hover:#60a5fa;
+    --pf-ok:#22c55e;
+    --pf-warn:#f59e0b;
+    --pf-bad:#f87171;
+    --pf-navy:#0f172a;
+    --pf-log-bg:#0b1220;
+    --pf-log-text:#cbd5e1;
+    --pf-header-from:#0f172a;
+    --pf-header-to:#1e293b;
+    --pf-header-text:#f8fafc;
+    --pf-header-sub:#cbd5e1;
+    --pf-code-bg:#0f172a;
+    --pf-code-text:#e2e8f0;
+    --pf-note-bg:rgba(217,119,6,.10);
+    --pf-tip-bg:rgba(22,163,74,.10);
+    --pf-ok-soft:rgba(34,197,94,.16);
+    --pf-ok-border:rgba(34,197,94,.30);
+    --pf-gray-btn:#475569;
+    --pf-ok-btn:#15803d;
+    --pf-warn-btn:#d97706;
+    --pf-toggle-bg:rgba(255,255,255,.08);
+    --pf-toggle-border:rgba(255,255,255,.18);
+    --pf-toggle-hover:rgba(255,255,255,.14);
+    --pf-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 28px rgba(0,0,0,.22);
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
+    margin:0; background:var(--pf-bg); color:var(--pf-text);
     font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-variant-numeric:tabular-nums;
+    transition:background-color .18s ease,color .18s ease;
   }
   .wrap{max-width:920px;margin:0 auto;padding:0 22px 64px}
   header{
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-    color:#f8fafc;padding:34px 0 28px;margin-bottom:26px;
+    background:linear-gradient(135deg,var(--pf-header-from),var(--pf-header-to));
+    color:var(--pf-header-text);padding:34px 0 28px;margin-bottom:26px;
     border-bottom:1px solid rgba(148,163,184,.18);
   }
   header .wrap{padding-bottom:0}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand-mark{display:block;width:40px;height:40px;flex:0 0 40px}
+  .brand-copy{min-width:0}
   h1{font-size:27px;margin:0 0 6px;letter-spacing:-.01em}
   .ver{display:inline-block;font-size:12px;background:rgba(37,99,235,.22);color:#93c5fd;
        border:1px solid rgba(96,165,250,.4);padding:1px 9px;border-radius:999px;
-       vertical-align:middle;margin-left:10px}
-  header p{margin:0;color:#cbd5e1;font-size:13.5px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-        padding:20px 24px;margin:16px 0;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.03)}
-  h2{font-size:18px;margin:28px 0 10px;padding-left:11px;border-left:4px solid var(--pf)}
-  h3{font-size:15px;margin:18px 0 6px;color:#1e293b}
+       vertical-align:middle;margin-left:10px;font-variant-numeric:tabular-nums}
+  header p{margin:0;color:var(--pf-header-sub);font-size:13.5px}
+  .theme-toggle{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+       padding:7px 11px;border:1px solid var(--pf-toggle-border);
+       border-radius:8px;background:var(--pf-toggle-bg);color:var(--pf-header-text);
+       font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+       letter-spacing:.02em;cursor:pointer;white-space:nowrap;
+       transition:background-color .16s ease,border-color .16s ease}
+  .theme-toggle:hover{background:var(--pf-toggle-hover);border-color:rgba(255,255,255,.30)}
+  .theme-toggle:active{transform:translateY(1px)}
+  .theme-toggle:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+  .theme-dot{width:11px;height:11px;border-radius:50%;
+       background:linear-gradient(90deg,#f8fafc 0 50%,#64748b 50% 100%);
+       box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+  .theme-toggle[data-mode="light"] .theme-dot{background:#f8fafc}
+  .theme-toggle[data-mode="dark"] .theme-dot{background:#0f172a}
+  .theme-label{line-height:1}
+  .card{background:var(--pf-surface);border:1px solid var(--pf-border);border-radius:12px;
+        padding:20px 24px;margin:16px 0;box-shadow:var(--pf-shadow)}
+  h2{font-size:18px;margin:28px 0 10px;padding-left:11px;border-left:4px solid var(--pf-accent)}
+  h3{font-size:15px;margin:18px 0 6px;color:var(--pf-text)}
   p{margin:8px 0}
   ul,ol{margin:8px 0;padding-left:22px}
   li{margin:4px 0}
-  code{background:#f1f5f9;border:1px solid rgba(15,23,42,.08);border-radius:6px;
-       padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#1e293b}
+  code{background:var(--pf-code-bg);border:1px solid var(--pf-border);border-radius:8px;
+       padding:1px 7px;font-family:ui-monospace,Consolas,monospace;font-size:13px;
+       color:var(--pf-code-text);font-variant-numeric:tabular-nums}
   table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
-  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-  th{background:#f8fafc;font-weight:600;color:#334155}
-  .btn{display:inline-block;padding:2px 9px;border-radius:6px;color:#fff;font-size:12.5px;
+  th,td{border:1px solid var(--pf-border);padding:9px 12px;text-align:left;vertical-align:top;
+       font-variant-numeric:tabular-nums}
+  th{background:var(--pf-surface-2);font-weight:600;color:var(--pf-text-2)}
+  .btn{display:inline-block;padding:2px 9px;border-radius:8px;color:#fff;font-size:12.5px;
        font-weight:600;white-space:nowrap;margin:0 2px}
-  .b-blue{background:var(--pf)} .b-green{background:var(--ok)}
-  .b-orange{background:var(--warn)} .b-gray{background:#475569}
-  .note{border-left:4px solid var(--warn);background:#fffbeb;padding:10px 14px;
+  .b-blue{background:var(--pf-accent)} .b-green{background:var(--pf-ok-btn)}
+  .b-orange{background:var(--pf-warn-btn)} .b-gray{background:var(--pf-gray-btn)}
+  .badge{display:inline-flex;align-items:center;justify-content:center;
+       padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;
+       line-height:1.55;letter-spacing:.01em;white-space:nowrap;
+       font-variant-numeric:tabular-nums}
+  .badge.ok{color:var(--pf-ok);background:var(--pf-ok-soft);border:1px solid var(--pf-ok-border)}
+  .note{border-left:4px solid var(--pf-warn);background:var(--pf-note-bg);padding:10px 14px;
         border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
-  .tip{border-left:4px solid var(--ok);background:#f0fdf4;padding:10px 14px;
+  .tip{border-left:4px solid var(--pf-ok);background:var(--pf-tip-bg);padding:10px 14px;
         border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
-  .muted{color:var(--sub);font-size:13px}
-  footer{color:var(--sub);font-size:12.5px;text-align:center;margin-top:34px}
+  .muted{color:var(--pf-text-3);font-size:13px}
+  footer{color:var(--pf-text-3);font-size:12.5px;text-align:center;margin-top:34px}
+  @media (max-width:640px){
+    .wrap{padding-left:16px;padding-right:16px}
+    .header-inner{align-items:flex-start;gap:12px}
+    .brand{gap:10px}
+    h1{font-size:24px}
+    .card{padding:16px 16px}
+    table{display:block;overflow-x:auto}
+    .theme-toggle{padding:6px 9px}
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>PonForge Flash<span class="ver">V1.0</span></h1>
-    <p>Airoha AN7581 系列 XG-PON 光猫/网关（Nokia XG-040G / 烽火 / 智易 / 九联 / 兆能）桌面刷机 / 配置回读 / 分区备份 / 诊断工具</p>
+  <div class="wrap header-inner">
+    <div class="brand">
+      <svg class="brand-mark" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="PonForge 品牌标" focusable="false">
+        <defs>
+          <linearGradient id="pfBrandGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3b82f6"/>
+            <stop offset="0.52" stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#4f46e5"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="url(#pfBrandGradient)"/>
+        <rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+        <rect x="12" y="21" width="4" height="9" rx="2" fill="#ffffff"/>
+        <rect x="18" y="16.5" width="4" height="13.5" rx="2" fill="#ffffff"/>
+        <rect x="24" y="12" width="4" height="18" rx="2" fill="#ffffff"/>
+        <circle cx="31.6" cy="13.4" r="2.1" fill="rgba(255,255,255,.92)"/>
+      </svg>
+      <div class="brand-copy">
+        <h1>PonForge Flash<span class="ver">V1.9</span></h1>
+        <p>Airoha AN7581 系列 XG-PON 光猫/网关（Nokia XG-040G / 烽火 / 智易 / 九联 / 兆能）桌面刷机 / 配置回读 / 分区备份 / 诊断工具</p>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" data-mode="auto" aria-label="当前主题：自动，点击切换" title="当前主题：自动（点击切换）">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span class="theme-label" id="themeLabel">自动</span>
+    </button>
   </div>
 </header>
 
@@ -82,15 +254,15 @@
     <table>
       <thead><tr><th>设备型号</th><th>主系统固件</th><th>Web U-Boot (.fip)</th><th>验证状态</th></tr></thead>
       <tbody>
-        <tr><td><b>Nokia XG-040G-MD (UBI / USB-SFP)</b></td><td>✅ 支持</td><td>✅ 支持</td><td><b>实机全流程验证</b>（运行态 + U-Boot）</td></tr>
-        <tr><td><b>Nokia XG-040G-TF (UBI)</b></td><td>✅ 支持</td><td>✅ 支持</td><td>同平台编译构建（未实机）</td></tr>
-        <tr><td><b>FiberHome 烽火 HG5382A</b></td><td>✅ 支持</td><td>✅ 支持</td><td>同平台编译构建（未实机）</td></tr>
-        <tr><td><b>FiberHome 烽火 HG5585F (CT/CU &amp; USB-SFP)</b></td><td>✅ 支持</td><td>✅ 支持</td><td>同平台编译构建（未实机）</td></tr>
-        <tr><td><b>FiberHome 烽火 AN4475-G2</b></td><td>✅ 支持</td><td>—（暂无专属）</td><td>同平台固件编译（未实机）</td></tr>
-        <tr><td><b>Gemtek 智易 XG2010G</b></td><td>✅ 支持</td><td>✅ 支持</td><td>同平台编译构建（未实机）</td></tr>
-        <tr><td><b>Unionman 九联 UNG00A</b></td><td>✅ 支持</td><td>✅ 支持</td><td>同平台编译构建（未实机）</td></tr>
-        <tr><td><b>ZNXT 兆能 ZN504XG-D / ZN515XG-D</b></td><td>✅ 支持</td><td>✅ 支持</td><td>同平台编译构建（未实机）</td></tr>
-        <tr><td><b>Gemtek XR1710G / H3C HM2004-DU</b></td><td>—（暂仅 U-Boot）</td><td>✅ 支持</td><td>U-Boot 编译构建（未实机）</td></tr>
+        <tr><td><b>Nokia XG-040G-MD (UBI / USB-SFP)</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td><b>实机全流程验证</b>（运行态 + U-Boot）</td></tr>
+        <tr><td><b>Nokia XG-040G-TF (UBI)</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td>同平台编译构建（未实机）</td></tr>
+        <tr><td><b>FiberHome 烽火 HG5382A</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td>同平台编译构建（未实机）</td></tr>
+        <tr><td><b>FiberHome 烽火 HG5585F (CT/CU &amp; USB-SFP)</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td>同平台编译构建（未实机）</td></tr>
+        <tr><td><b>FiberHome 烽火 AN4475-G2</b></td><td><span class="badge ok">支持</span></td><td>—（暂无专属）</td><td>同平台固件编译（未实机）</td></tr>
+        <tr><td><b>Gemtek 智易 XG2010G</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td>同平台编译构建（未实机）</td></tr>
+        <tr><td><b>Unionman 九联 UNG00A</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td>同平台编译构建（未实机）</td></tr>
+        <tr><td><b>ZNXT 兆能 ZN504XG-D / ZN515XG-D</b></td><td><span class="badge ok">支持</span></td><td><span class="badge ok">支持</span></td><td>同平台编译构建（未实机）</td></tr>
+        <tr><td><b>Gemtek XR1710G / H3C HM2004-DU</b></td><td>—（暂仅 U-Boot）</td><td><span class="badge ok">支持</span></td><td>U-Boot 编译构建（未实机）</td></tr>
       </tbody>
     </table>
   </div>
@@ -128,7 +300,43 @@
     </ul>
   </div>
 
-  <footer>PonForge 三件套 · Airoha AN7581 · QQ 群 711079978</footer>
+  <footer>PonForge 三件套 · Airoha AN7581 · QQ 群 278338957</footer>
 </div>
+<script>
+(function () {
+  var STORAGE_KEY = 'pf_guide_theme';
+  var MODES = ['auto', 'light', 'dark'];
+  var LABELS = { auto: '自动', light: '浅色', dark: '深色' };
+  var root = document.documentElement;
+  var button = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  var mode = 'auto';
+
+  function apply(next) {
+    if (next === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', next);
+    if (button) {
+      button.setAttribute('data-mode', next);
+      button.setAttribute('aria-label', '当前主题：' + LABELS[next] + '，点击切换');
+      button.title = '当前主题：' + LABELS[next] + '（点击切换）';
+    }
+    if (label) label.textContent = LABELS[next];
+  }
+
+  try {
+    var saved = localStorage.getItem(STORAGE_KEY);
+    if (MODES.indexOf(saved) >= 0) mode = saved;
+  } catch (e) { }
+  apply(mode);
+
+  if (button) {
+    button.addEventListener('click', function () {
+      mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+      apply(mode);
+      try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) { }
+    });
+  }
+})();
+</script>
 </body>
 </html>
