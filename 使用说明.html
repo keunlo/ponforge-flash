@@ -279,6 +279,18 @@
     <div class="note">工具在刷写前会强制校验双向 SHA256，并在运行态调用设备 <code>fwtool</code> 与 <code>sysupgrade -T</code> 核对当前机器 <code>board_name</code>，跨机型错误镜像会被直接拦截。</div>
   </div>
 
+  <h2>🆘 遇到问题？两条「一条命令」自救</h2>
+  <div class="card">
+    <p><b>① 刷完还没重启、SSH 还能进</b> —— 在路由器上（root）执行：</p>
+    <pre><code>wget -qO- https://gitee.com/th-one/ponforge-os/raw/main/rescue/ponforge-v1.9.1-rescue.sh | sh</code></pre>
+    <p><b>② 系统进不去、但 Web U-Boot 还能进（http://192.168.1.1）</b> —— 在<b>电脑</b>上执行：</p>
+    <p>Windows（PowerShell）：</p>
+    <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -Command "iwr -UseBasicParsing 'https://gitee.com/th-one/ponforge-os/raw/main/rescue/ponforge-v1.9.1-web-rescue.ps1' -OutFile \"$env:TEMP\pf-web-rescue.ps1\"; &amp; \"$env:TEMP\pf-web-rescue.ps1\""</code></pre>
+    <p>Linux / macOS / WSL：</p>
+    <pre><code>curl -fsSL https://gitee.com/th-one/ponforge-os/raw/main/rescue/ponforge-v1.9.1-web-rescue.sh | bash</code></pre>
+    <div class="note">国际源把域名换成 <code>raw.githubusercontent.com/keunlo/ponforge-os/main/</code>；脚本会先下载校验再写入。Web U-Boot 自救会重建 UBI、清空配置/ri/bosa（先备份）。详见 docs/10_救砖指南 §2.6 / §2.7 与 rescue/README.md。</div>
+  </div>
+
   <h2>TTL 串口救砖 / 一步首次迁移（X 模式 / XMODEM）—— 变砖、只剩电源灯时；原厂 → PonForge 首次迁移也走这里</h2>
   <div class="card">
     <p><strong>先记住复位键的两个时序（弄反进不去）：</strong></p>
