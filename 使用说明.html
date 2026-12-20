@@ -232,7 +232,7 @@
 
 <div class="wrap">
   <div class="card">
-    <p><strong>核心能力：</strong>支持 <b>运行态 SSH / Web U-Boot</b> 刷机（⚠️ 原厂迁移已暂停，见下）、按机型从官方仓库在线拉取固件/U-Boot、工具自更新、一键线路回读下发与全分区流式备份。</p>
+    <p><strong>核心能力：</strong>支持 <b>运行态 SSH / Web U-Boot</b> 刷机、<b>TTL 串口救砖 / 一步首次迁移（原厂 → PonForge）</b>、按机型从官方仓库在线拉取固件/U-Boot、工具自更新、一键线路回读下发与全分区流式备份。<br>⚠️ 旧的「原厂无拆机（tcboot）转换向导」V1.9 事故后已停用；原厂首次迁移请走下方「TTL 串口救砖 / 首次迁移」。</p>
     <p class="muted">运行环境：Windows 10 / 11 单文件 exe，复用系统自带 OpenSSH（支持密码安全传递与特殊字符，不在磁盘落盘明文密码）。</p>
   </div>
 
@@ -279,7 +279,7 @@
     <div class="note">工具在刷写前会强制校验双向 SHA256，并在运行态调用设备 <code>fwtool</code> 与 <code>sysupgrade -T</code> 核对当前机器 <code>board_name</code>，跨机型错误镜像会被直接拦截。</div>
   </div>
 
-  <h2>TTL 串口救砖（X 模式 / XMODEM）—— 变砖、只剩电源灯时</h2>
+  <h2>TTL 串口救砖 / 一步首次迁移（X 模式 / XMODEM）—— 变砖、只剩电源灯时；原厂 → PonForge 首次迁移也走这里</h2>
   <div class="card">
     <p><strong>先记住复位键的两个时序（弄反进不去）：</strong></p>
     <table>
@@ -291,11 +291,12 @@
     </table>
     <p><strong>准备：</strong>USB-TTL 串口模块（3.3V 电平！CH340 / CP210x 等）；接线 TX↔RX 交叉、GND 共地，<b>不要接 5V</b>；串口参数 115200 · 8N1 · 无流控。</p>
     <ol>
-      <li>准备两个镜像：<b>BL2（preloader，约 14 KB）</b>与 <b>U-Boot FIP（约 320–370 KB）</b>。两个必须同一机型配套：Nokia XG-040G-MD 用 <code>PonForge-V1.9.1-bl31-uboot.fip</code>；XG-040G-TF 必须用 TF 自己的 BL2 + FIP（带安全启动证书），<b>不能与 MD 混用</b>。BL2 可从同机型配套的 preloader 文件获取（详见 docs/10_救砖指南）。</li>
+      <li>准备文件：<b>BL2（preloader）</b>、<b>U-Boot FIP</b>、以及（仅首次迁移需要）<b>OS 固件 .itb</b>。PonForge Boot V1.9.1 发布附 <code>PonForge-V1.9.1-nokia-xg-040g-md-bl2-preloader.bin</code>（Nokia XG-040G-MD / AN7581 非安全启动；<b>XG-040G-TF 必须用 TF 自己的带证书 BL2+FIP，不能与 MD 混用</b>）。</li>
       <li>打开「刷机与部署」→ 点 <span class="btn b-blue">TTL 串口救砖（X 模式）</span>（「诊断」页也有入口）；选择 COM 口、BL2、FIP。</li>
       <li><b>按住 Reset 不放，再给设备上电</b>（保持按住）。串口出现 <code>Press x</code> 后工具会自动发送 <code>x</code>；出现 <code>CCCC</code> 后自动用 XMODEM 发送 <b>BL2</b>。</li>
       <li>BL2 发完后设备自动重启，出现 <code>Press x to load BL31 + U-Boot FIP</code> → 工具自动发 <code>x</code> → 自动 XMODEM 发送 <b>FIP</b> → 设备进入 <b>Web 恢复页</b>（<code>http://192.168.1.1</code>，网线插 1G LAN 口）。</li>
-      <li>进到 Web 后<b>先别点「重建 UBI」</b>，先看「系统诊断」。若必须重建 UBI：必须同时选好 <b>BL2 + FIP + 系统固件</b>三样再一次写，写完再重启。</li>
+      <li><b>原厂 → PonForge 一步首次迁移</b>：在同一个对话框选好 OS 固件并<b>勾选「首次迁移」</b> → 按上面的 TTL 方式开始 → 工具发完 BL2、FIP 后会自动等待 Web 就绪，并执行「重建 UBI → 写 BL2 → 写 FIP → 写系统固件 → 重启」。完成后约 1–2 分钟访问 <code>http://192.168.1.1</code> 进入开箱向导。<b>迁移会清空原厂分区/出厂 MAC：请先用原厂只读备份保存 mtd6(bosa)/mtd7(ri) 并准备整片 all_flash.bin；迁移后可在 Boot Web「按卷写入 → 出厂数据」写回 bosa/ri。</b></li>
+      <li>不是首次迁移（只是救砖）：进到 Web 后<b>先别点「重建 UBI」</b>，先看「系统诊断」。若必须重建 UBI：必须同时选好 <b>BL2 + FIP + 系统固件</b>三样再一次写，写完再重启。</li>
     </ol>
     <div class="note">自动发送失败时：用 TeraTerm / MobaXterm 自带的 XMODEM 手动发送（顺序相同：先 BL2，后 FIP）。传输较慢，过程中不要断电；失败可重新「按住 Reset 再上电」重试。完整图文见 <code>docs/10_救砖指南.md</code>。</div>
   </div>
@@ -316,8 +317,8 @@
   <div class="card">
     <ul>
       <li><strong>超频回退闸门</strong>：超频烤机采用“写盘状态标记 + U-Boot 预引导校验”，若烤机死机或断电，下次开机自动退回 <code>1.2 GHz</code> 并可通过 Reset 进 Web U-Boot（<code>http://192.168.1.1</code>，1G LAN 口）。</li>
-      <li><strong>TTL 串口救砖（X 模式）</strong>：变砖只剩电源灯 / U-Boot 也进不去时，用 3.3V USB-TTL 接串口，在 Flash 工具里点「TTL 串口救砖（X 模式）」：按住 Reset 再上电 → Press x → XMODEM 发 BL2 → 重启后发 FIP → 进 Web 恢复页。详见下方专节与 docs/10_救砖指南。</li>
-      <li><strong>⛔ 原厂迁移已暂停（V1.9.1 热修，2026-12-21）</strong>：V1.9 的「原厂无拆机转换向导」未在未改机原厂实机上验证，并发生变砖事故（原厂/tcboot → UBI 布局缺少 BL2，且 Boot Web「重建 UBI」会把 U-Boot 的 fip 卷一并擦掉）。请勿在原厂设备上使用本工具尝试；等复核后的新流程。</li>
+      <li><strong>TTL 串口救砖 / 首次迁移（X 模式）</strong>：变砖只剩电源灯 / U-Boot 也进不去时，用 3.3V USB-TTL 接串口，在 Flash 工具里点「TTL 串口救砖（X 模式）」：按住 Reset 再上电 → Press x → XMODEM 发 BL2 → 重启后发 FIP → 进 Web 恢复页。详见下方专节与 docs/10_救砖指南。</li>
+      <li><strong>原厂首次迁移（V1.9.1 起走 TTL · 一步：X 模式 → Web 自动）</strong>：原厂 → PonForge 需要换分区布局并写 <b>BL2 + FIP + 固件</b> 三样 + 重建 UBI。V1.9.1 在「TTL 串口救砖」对话框里支持：选好 <b>BL2 / FIP / OS(.itb)</b> 并勾选「首次迁移」→ 按住 Reset 再上电 → 工具发完 BL2、FIP 进 Web 后自动「重建 UBI → 写 BL2 → 写 FIP → 写固件 → 重启」。<br><b>⚠️ 警告</b>：旧的「原厂无拆机（tcboot）向导」已停用（V1.9 在未改机原厂实机未验证并发生变砖事故；流程缺 BL2，Boot Web「重建 UBI」会连 U-Boot 的 fip 卷一起擦）。请勿再用旧向导；首次迁移务必先用原厂向导的<b>只读备份</b>功能保存 mtd0/mtd6(bosa)/mtd7(ri)，并准备整片 all_flash.bin 备份。</li>
       <li><strong>后台服务轻量化</strong>：所有扩展服务默认关闭按需启用，保障主干网关高吞吐稳定出口。</li>
     </ul>
   </div>

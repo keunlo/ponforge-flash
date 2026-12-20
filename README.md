@@ -7,7 +7,7 @@
 
 > **PonForge Flash 当前版本：V1.9.1**（2026-12-21 · 紧急热修）
 >
-> **⛔ 原厂迁移路径已暂停**：V1.9 的「原厂无拆机转换向导」未在未改机原厂实机上验证，发生变砖事故（原厂/tcboot → UBI 布局缺 BL2；Boot Web「重建 UBI」会连 U-Boot 一起清掉）。V1.9.1 起该向导只显示暂停说明、不再写闪存；请勿在原厂设备上尝试。
+> **原厂 → PonForge 一步首次迁移（TTL）已提供**：选好 BL2 + FIP + OS 并勾「首次迁移」→ 按住 Reset 再上电 → 工具 XMODEM 发 BL2/FIP → 进 Web 后自动「重建 UBI → 写 BL2 → 写 FIP → 写固件 → 重启」。⚠️ 旧的「原厂无拆机（tcboot）向导」V1.9 未实机验证并发生变砖事故，**已停用**；首次迁移务必先做原厂只读备份（mtd0/mtd6/mtd7 + 整片 all_flash.bin）。
 > **新增「TTL 串口救砖（X 模式 · XMODEM）」**：变砖只剩电源灯时，用 3.3V USB-TTL 自动完成：按住 Reset 再上电 → `Press x` → XMODEM 发 BL2 → 重启后发 FIP → 进 Web 恢复页。（上电后等约 0.5 秒再按 Reset 是进 U-Boot，别弄反！）
 > 仅保留 运行态 SSH / Web U-Boot 两态刷写；OS 仍为 V1.9（未改动）。
 ---
@@ -39,8 +39,8 @@
 1. **两态识别与安全刷写（运行态 SSH / Web U-Boot）**：
    - **运行态 PonForge / OpenWrt (SSH)**：自动探测 `board_name` 并校验双向 SHA256、`fwtool` 机型身份与 `sysupgrade -T` 兼容性；刷 `.fip` 写入 UBI `fip` 卷后自动逐字节回读核验，支持保留配置或纯净重装。
    - **Web U-Boot 恢复态 (`192.168.1.1`)**：有线接入 **1G LAN 口**，本地预验 FIT/FIP 合法性后经 `/api/upload` + `/api/task`（并兼容传统 multipart 接口）刷写并自动重启。
-   - **⛔ 原厂出厂固件态（已暂停）**：V1.9 的「原厂无拆机转换向导」未在未改机原厂实机验证，2026-12-20 发生变砖事故；V1.9.1 起该入口只显示暂停说明、不执行任何写闪存操作。原厂 → PonForge 首次迁移需要 **BL2(preloader) + U-Boot FIP + 系统固件** 三样并重建 UBI —— 等验证过的流程发布后再开放。
-   - **TTL 串口救砖（X 模式 · XMODEM）**：变砖、只剩电源灯、进不去 Web U-Boot 时使用 3.3V USB-TTL。**按住 Reset 不放 → 再上电** = 进 TTL 救砖（X 模式）：`Press x` → 按 `x` → `CCCC` → XMODEM 发 BL2 → 设备重启后再发 FIP → Web 恢复页。**先上电、等约 0.5 秒再按住 Reset** = 进 U-Boot 菜单 / Web 恢复页（U-Boot 还活着时用这个，不需要 TTL）。工具会自动检测 Press x / C 并发送两个文件，失败也能按说明用 TeraTerm 手动 XMODEM。详见使用说明「TTL 串口救砖」章节。
+   - **原厂出厂固件 → PonForge（一步首次迁移，TTL）**：V1.9.1 在 TTL 对话框提供「首次迁移」选项：BL2 + FIP + OS 三样齐全时，自动完成 X 模式发送 → 重建 UBI → 写 BL2 → 写 FIP → 写固件 → 重启。**旧的「原厂无拆机（tcboot）向导」已停用**（V1.9 未实机验证并发生变砖事故）。迁移会清空原厂分区/出厂 MAC，请先备份 mtd0/mtd6(bosa)/mtd7(ri) 与整片 all_flash.bin。
+   - **TTL 串口救砖（X 模式 · XMODEM）**：变砖、只剩电源灯、进不去 Web U-Boot 时使用 3.3V USB-TTL；也用于原厂一步首次迁移。**按住 Reset 不放 → 再上电** = 进 TTL 救砖（X 模式）：`Press x` → 按 `x` → `CCCC` → XMODEM 发 BL2 → 设备重启后再发 FIP → Web 恢复页。**先上电、等约 0.5 秒再按住 Reset** = 进 U-Boot 菜单 / Web 恢复页（U-Boot 还活着时用这个，不需要 TTL）。工具会自动检测 Press x / C 并发送两个文件，失败也能按说明用 TeraTerm 手动 XMODEM。详见使用说明「TTL 串口救砖」章节。
 
 2. **云端拉取与工具自更新**：
    - 内置目标机型下拉框，可直接从 GitHub（支持 `gh-proxy.com` 加速）或国内 Gitee 直连下载对应机型的最新 `.itb` 与 `.fip` 并核对 `SHA256SUMS`。
