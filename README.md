@@ -1,14 +1,15 @@
-# PonForge Flash · Windows 一键三态刷机与运维台
+# PonForge Flash · Windows 刷机 / TTL 串口救砖与运维台
 
-> 本仓库 **仅发布 Windows 运行成品与使用说明（`PonForge-Flash-V1.9.exe` / `PonForge-Flash-V1.9-guide.html` / `SHA256SUMS`），不含源码**。  
+> 本仓库 **仅发布 Windows 运行成品与使用说明（`PonForge-Flash-V1.9.1.exe` / `PonForge-Flash-V1.9.1-guide.html` / `SHA256SUMS`），不含源码**。  
 > 适用平台：**Airoha AN7581 系列 XG-PON 光猫 / 网关**（`Nokia XG-040G-MD` 实机验证；支持同平台多款设备）。
 
 ---
 
-> **PonForge Flash 当前版本：V1.9**（2026-12-19）
+> **PonForge Flash 当前版本：V1.9.1**（2026-12-21 · 紧急热修）
 >
-> 与 OS / Boot V1.9 同版本线重编（界面与功能同 V1.8：高 DPI 自适应、`PfTheme` 浅/深令牌、响应式主窗体、使用说明重设计）；使用说明内的 QQ 群更新为 `278338957`。
-> 功能：三态安全刷写、云端拉取固件、工具自更新、线路迁移、全分区备份、一键体检与进 Web U-Boot。
+> **⛔ 原厂迁移路径已暂停**：V1.9 的「原厂无拆机转换向导」未在未改机原厂实机上验证，发生变砖事故（原厂/tcboot → UBI 布局缺 BL2；Boot Web「重建 UBI」会连 U-Boot 一起清掉）。V1.9.1 起该向导只显示暂停说明、不再写闪存；请勿在原厂设备上尝试。
+> **新增「TTL 串口救砖（X 模式 · XMODEM）」**：变砖只剩电源灯时，用 3.3V USB-TTL 自动完成：按住 Reset 再上电 → `Press x` → XMODEM 发 BL2 → 重启后发 FIP → 进 Web 恢复页。（上电后等约 0.5 秒再按 Reset 是进 U-Boot，别弄反！）
+> 仅保留 运行态 SSH / Web U-Boot 两态刷写；OS 仍为 V1.9（未改动）。
 ---
 
 ## 一、官方三件套仓库（国际 GitHub + 国内 Gitee 直连）
@@ -17,15 +18,15 @@
 |---|---|---|---|
 | **PonForge OS** | 主系统 OpenWrt 固件（`.itb` + 签名） | <https://github.com/keunlo/ponforge-os/releases> | <https://gitee.com/th-one/ponforge-os/releases> |
 | **PonForge Boot** | 独立 Web U-Boot 救砖引导（`.fip`） | <https://github.com/keunlo/ponforge-boot/releases> | <https://gitee.com/th-one/ponforge-boot/releases> |
-| **PonForge Flash** | Windows 一键三态刷机与运维台（`.exe`） | <https://github.com/keunlo/ponforge-flash/releases> | <https://gitee.com/th-one/ponforge-flash/releases> |
+| **PonForge Flash** | Windows 刷机 / TTL 串口救砖与运维台（`.exe`） | <https://github.com/keunlo/ponforge-flash/releases> | <https://gitee.com/th-one/ponforge-flash/releases> |
 
 ---
 
 ## 软件界面预览
 
-| ① 三态刷机与云端拉取 | ② 光猫线路与主频迁移 |
+| ① 刷机 / TTL 救砖与云端拉取 | ② 光猫线路与主频迁移 |
 |---|---|
-| ![三态刷机](docs/screenshots/01-flash.png) | ![线路配置](docs/screenshots/02-line-config.png) |
+| ![刷机与 TTL 救砖](docs/screenshots/01-flash.png) | ![线路配置](docs/screenshots/02-line-config.png) |
 
 | ③ 全分区流式备份 | ④ 健康诊断与一键进 U-Boot |
 |---|---|
@@ -35,10 +36,12 @@
 
 ## 二、核心功能介绍
 
-1. **三态识别与安全刷写**：
+1. **两态识别与安全刷写（运行态 SSH / Web U-Boot）**：
    - **运行态 PonForge / OpenWrt (SSH)**：自动探测 `board_name` 并校验双向 SHA256、`fwtool` 机型身份与 `sysupgrade -T` 兼容性；刷 `.fip` 写入 UBI `fip` 卷后自动逐字节回读核验，支持保留配置或纯净重装。
    - **Web U-Boot 恢复态 (`192.168.1.1`)**：有线接入 **1G LAN 口**，本地预验 FIT/FIP 合法性后经 `/api/upload` + `/api/task`（并兼容传统 multipart 接口）刷写并自动重启。
-   - **原厂出厂固件态（仅针对移动 XG-040G-MD 社区免拆方案）**：内置「原厂无拆机转换向导」，支持通过 `CMCCAdmin` 开启 FTP 后经 `user` + `su user_ftp` 提权，**自动经 FTP 拉取备份 `mtd0 / mtd6(bosa) / mtd7(ri)` 至电脑并核对 SHA256 后**，由免管理员权限内置 TCP 服务写后回读刷入自备 512 KiB 过渡 `tcboot.bin`（或 3.3V 串口 XMODEM 迁移）。*（注：未在未改机原厂实机跑过整套流程，写入前请确认本地备份已校验通过。）*
+   - **⛔ 原厂出厂固件态（已暂停）**：V1.9 的「原厂无拆机转换向导」未在未改机原厂实机验证，2026-12-20 发生变砖事故；V1.9.1 起该入口只显示暂停说明、不执行任何写闪存操作。原厂 → PonForge 首次迁移需要 **BL2(preloader) + U-Boot FIP + 系统固件** 三样并重建 UBI —— 等验证过的流程发布后再开放。
+   - **TTL 串口救砖（X 模式 · XMODEM）**：变砖、只剩电源灯、进不去 Web U-Boot 时使用 3.3V USB-TTL。**按住 Reset 不放 → 再上电** = 进 TTL 救砖（X 模式）：`Press x` → 按 `x` → `CCCC` → XMODEM 发 BL2 → 设备重启后再发 FIP → Web 恢复页。**先上电、等约 0.5 秒再按住 Reset** = 进 U-Boot 菜单 / Web 恢复页（U-Boot 还活着时用这个，不需要 TTL）。工具会自动检测 Press x / C 并发送两个文件，失败也能按说明用 TeraTerm 手动 XMODEM。详见使用说明「TTL 串口救砖」章节。
+
 2. **云端拉取与工具自更新**：
    - 内置目标机型下拉框，可直接从 GitHub（支持 `gh-proxy.com` 加速）或国内 Gitee 直连下载对应机型的最新 `.itb` 与 `.fip` 并核对 `SHA256SUMS`。
    - 右上角「在线检查工具更新」支持新版客户端自动校验 SHA256 后替换重启。
@@ -65,5 +68,5 @@
 ## 四、使用提示与反馈
 
 - 运行环境：Windows 10 / 11（内置 `.NET Framework 4.x` 与系统 `OpenSSH`，单文件免安装）。
-- 详细操作图文请参阅同目录下 `PonForge-Flash-V1.9-guide.html`。
+- 详细操作图文请参阅同目录下 `PonForge-Flash-V1.9.1-guide.html`。
 - 交流反馈：QQ 群 `278338957`。
